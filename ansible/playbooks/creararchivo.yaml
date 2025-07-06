@@ -1,0 +1,22 @@
+---
+
+- name: crear archivos en ubuntu
+  become: true
+  hosts: all
+
+  tasks: 
+  - name: crear usuario
+    user: 
+     name: pipe02
+
+  - name: crear grupo
+    group:
+     name: "pipe03"
+  
+  - name: borrar grupo
+    group:
+     name: "pipe03"
+     state: "absent"
+
+
+  

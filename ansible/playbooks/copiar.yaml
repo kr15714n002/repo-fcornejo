@@ -1,0 +1,10 @@
+---
+
+- name: copiar archivos
+  hosts: all
+  become: true
+  tasks: 
+  - name: copiar archivo instalacion storcli
+    ansible.builtin.copy:
+      src: /tmp/Ubuntu/arcconf_4.26-27449_amd64.deb
+      dest: /tmp/Ubuntu/

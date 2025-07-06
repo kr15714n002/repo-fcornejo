@@ -4,26 +4,26 @@
   ansible.builtin.user:
     name: "{{ item.username }}"
     create_home: true
-    state: "{{ item.state }}"
-    remove: yes  # Also removes home dir and mail spool
+    state: "{{ item.state | default('present') }}"
+    remove: "{{ item.remove | default('false') }}"  # Also removes home dir and mail spool
     shell: /bin/bash
   loop: "{{ users | default([]) + host_users | default([]) }}"
 
 - name: allow user to run all commands as root
   community.general.sudoers:
-    name: allow-all
-    state: "{{ item.state }}"
+    name: allow-all-{{ item.username }}
+    state: "{{ 'present' if item.sudo|default(false) and not item.remove|default(false) else 'absent' }}"
     user: "{{ item.username }}"
     commands: ALL
     nopassword: true
   loop: "{{ users | default([]) + host_users | default([]) }}"
 
 - name: Add SSH key for users
-  authorized_key:
+  ansible.posix.authorized_key:
     user: "{{ item.username }}"
-    state: "{{ item.state }}"
+    state: "{{ item.state | default('present') }}"
     key: "{{ item.ssh_key }}"
     manage_dir: true
     exclusive: true
-  when: item.ssh_key | default(false)
+  when: item.ssh_key is defined
   loop: "{{ users | default([]) + host_users | default([]) }}"
