@@ -1,0 +1,15 @@
+---
+- name: Prueba con Variables
+  hosts: ubuntu1
+  become: yes
+  vars: 
+    mensaje: 
+      - "Hola"
+      - "Mundo"
+
+  tasks:
+  - name: Mensaje de bienvenida
+    copy:
+      content: "{{ mensaje }}"
+      dest: //usr/share/base-files/motd
+    

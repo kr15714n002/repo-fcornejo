@@ -1,0 +1,13 @@
+---
+
+- name: copiar archivos
+  hosts: all
+  become: true
+  tasks: 
+  - name: copiar archivo/directorio
+    copy:
+      src: /home/felipe/Descargas/SoftwareLayer7/storcli_007.3306.0000.0000_all.deb
+      dest: /tmp/Ubuntu/
+      owner: root
+      group: root
+      

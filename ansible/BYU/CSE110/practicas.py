@@ -1,0 +1,17 @@
+First_name = input("What's your first name: ")
+Last_name = input("What's your last name: ")
+Email_Address = input("What's your email address: ")
+Phone_Number = input("What's your phone number: ")
+Job_Title = input("What's your job title: ")
+ID_Number = input("What's your ID number: ")
+print("\nThe ID Card is:")
+print("---------------------------------")
+print(f"{Last_name.upper()}, {First_name.lower()} ")
+print(f"{Job_Title.capitalize()} ")
+print(f"{ID_Number.lower()} ")
+print()
+print(f"{Email_Address.lower()} ")
+print(f"{Phone_Number.lower()} ")
+print("---------------------------------")
+
+
