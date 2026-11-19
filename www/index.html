@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicky Outlet Online — MVP</title>
+  <link rel="stylesheet" href="/repo-fcornejo/www/styles/styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="brand">Nicky <span>Outlet</span> Online <span class="badge-usa">🇺🇸 Importado EE. UU.</span></div>
+    <div class="role-tabs">
+      <button class="tab-btn active" onclick="switchRole('clienta', this)">🛍️ Tienda Clienta (<span id="cart-count">0</span>)</button>
+      <button class="tab-btn" onclick="switchRole('duena', this)">📦 Panel Dueña (Inventario)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== VISTA CLIENTA (ÉPICA 2) ==================== -->
+  <section id="view-clienta" class="view active">
+    <div class="trust-bar">
+      <span>✅ <strong>100% Original EE. UU.</strong> con etiqueta de fábrica</span>
+      <span>🔄 <strong>Garantía de cambio</strong> hasta 10 días con boleta</span>
+      <span>📍 Retiro gratis en puesto (Coquimbo) o envío regional</span>
+    </div>
+
+    <!-- Filtros (HU11 y HU13) -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCatalog('Todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterCatalog('Ropa', this)">Ropa</button>
+      <button class="filter-btn" onclick="filterCatalog('Carteras', this)">Carteras</button>
+      <button class="filter-btn" onclick="filterCatalog('Accesorios', this)">Accesorios</button>
+      <button class="filter-btn outlet-btn" onclick="filterCatalog('Outlet', this)">🔥 Sección Outlet</button>
+    </div>
+
+    <!-- Catálogo con stock real (HU7 y HU8) -->
+    <div id="catalog-grid" class="grid"></div>
+
+    <!-- Checkout en 3 pasos sin registro (HU9, HU10, HU12, HU15) -->
+    <div class="checkout-box" id="checkout-section">
+      <h3>🛒 Tu Carrito & Compra Rápida (Sin registro · &lt; 3 min)</h3>
+      <div class="steps-indicator steps-top-gap">
+        <span class="step-pill active" id="pill-1">Paso 1: Carrito y Envío</span>
+        <span class="step-pill" id="pill-2">Paso 2: Tus Datos</span>
+        <span class="step-pill" id="pill-3">Paso 3: Pago Simulado</span>
+      </div>
+
+      <!-- Paso 1 -->
+      <div id="step-1">
+        <div id="cart-items-list">
+          <p class="muted-text">Tu carrito está vacío. Agrega productos desde el catálogo.</p>
+        </div>
+        <div class="form-group top-gap">
+          <label for="shipping-comuna">Selecciona tu comuna (HU12 - Cálculo de envío):</label>
+          <select id="shipping-comuna" onchange="renderCart()">
+            <option value="0">Retiro en puesto local (Coquimbo) — $0</option>
+            <option value="2500">Coquimbo Urbano — $2.500</option>
+            <option value="3000">La Serena — $3.000</option>
+            <option value="4500">Ovalle / Resto Región — $4.500</option>
+          </select>
+        </div>
+        <p class="total-amount">Total a pagar: $<span id="cart-total">0</span></p>
+        <button class="btn" id="btn-to-step2" onclick="goStep(2)" disabled>Continuar a Datos de Entrega →</button>
+      </div>
+
+      <!-- Paso 2 -->
+      <div id="step-2" class="hidden">
+        <div class="form-group">
+          <label for="cust-name">Nombre completo</label>
+          <input type="text" id="cust-name" placeholder="Ej: Valentina Rojas" />
+        </div>
+        <div class="form-group">
+          <label for="cust-phone">WhatsApp / Teléfono (para envío de comprobante)</label>
+          <input type="tel" id="cust-phone" placeholder="Ej: +56 9 8765 4321" />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline" onclick="goStep(1)">← Volver</button>
+          <button class="btn" onclick="goStep(3)">Ir al Pago →</button>
+        </div>
+      </div>
+
+      <!-- Paso 3 -->
+      <div id="step-3" class="hidden">
+        <p class="payment-info">Pasarela segura en <strong>modo de prueba (MVP)</strong> — Webpay / Mercado Pago:</p>
+        <div class="form-group">
+          <select id="payment-method">
+            <option>Tarjeta de Débito / Crédito (Webpay Simulado)</option>
+            <option>Mercado Pago (Simulado)</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button class="btn
