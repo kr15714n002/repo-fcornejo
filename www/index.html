@@ -1,95 +1,371 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nicky Outlet Online — MVP</title>
-  <link rel="stylesheet" href="/repo-fcornejo/www/styles/styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicky Outlet Online · Moda original de EE. UU. en Coquimbo</title>
+<style>
+:root{--navy:#0f1b33;--pink:#e0216b;--pink2:#ff4f93;--pink-soft:#fde8f0;--ink:#1d2433;--mute:#667085;--line:#e6e8ee;--bg:#f6f7fb;--ok:#13804b;--warn:#b45309;--bad:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button{font-family:inherit;cursor:pointer}
+header{background:var(--navy);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:1120px;margin:auto}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px;cursor:pointer;line-height:1.1}.logo span{color:var(--pink2)}
+.logo small{display:block;font-size:10.5px;color:#ff9cc2;font-weight:700;letter-spacing:.2px}
+.nav{display:flex;gap:6px;align-items:center}
+.nav button{border:1px solid #3a4766;background:transparent;color:#fff;border-radius:10px;padding:8px 10px;font-weight:700;font-size:13px}
+.nav button.on{background:var(--pink);border-color:var(--pink)}
+.cartbtn{position:relative}.cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--pink2);color:#fff;border-radius:999px;font-size:10.5px;min-width:18px;height:18px;line-height:18px;text-align:center}
+main{max-width:1120px;margin:auto;padding:14px 16px 90px}
+.hero{background:linear-gradient(120deg,#0f1b33,#3b1a4a 60%,#e0216b);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.hero h1{font-size:20px;line-height:1.2;margin-bottom:4px}.hero p{font-size:13px;opacity:.9}
+.seals{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.seals div{white-space:nowrap;font-weight:650;font-size:12px;background:var(--pink-soft);border:1px solid #f7c6d9;color:#9b1450;border-radius:999px;padding:6px 10px}
+.row{display:flex;gap:8px;margin-bottom:10px}
+.search{flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;width:100%}
+.sort{width:auto;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;padding-bottom:2px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sizes{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:12px;flex-wrap:wrap}
+.sizes .chip{padding:4px 10px;font-size:12px}
+.count{font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.img{height:136px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.img svg{width:84px;height:84px}
+.tag{position:absolute;top:8px;left:8px;background:var(--pink);color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px}
+.tag.new{background:var(--navy)}
+.card .b{padding:9px 10px 11px;display:flex;flex-direction:column;gap:3px;flex:1}
+.brand{font-size:11px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.name{font-weight:650;font-size:14px;line-height:1.25;cursor:pointer}
+.price{font-weight:800;font-size:16px;margin-top:2px}.price s{color:var(--mute);font-weight:500;font-size:12.5px;margin-left:4px}
+.stock{font-size:12px;color:var(--ok);font-weight:600}.stock.low{color:var(--warn)}.stock.out{color:var(--bad)}
+.add{margin-top:auto;background:var(--pink);color:#fff;border:0;border-radius:9px;padding:9px;font-weight:800;font-size:13px}
+.add.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.fab{position:fixed;bottom:16px;left:16px;right:16px;max-width:1088px;margin:auto;background:var(--navy);color:#fff;border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(15,27,51,.25);z-index:4}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:18px;margin-bottom:10px}h3{font-size:15px;margin-bottom:8px}
+.back{background:none;border:0;color:var(--mute);font-weight:700;font-size:14px;margin-bottom:10px}
+.detail .bigimg{height:250px;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px}
+.detail .bigimg svg{width:150px;height:150px}
+.detail .price{font-size:22px}
+.desc{font-size:14px;color:#3d4556;line-height:1.45;margin:8px 0}
+.szs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.sz{min-width:46px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:700}
+.sz.on{border-color:var(--pink);color:var(--pink);background:var(--pink-soft)}.sz:disabled{opacity:.35;text-decoration:line-through}
+.info{display:grid;gap:6px;font-size:13px;background:var(--bg);border-radius:10px;padding:10px;margin:10px 0}
+.steps{display:flex;gap:6px;margin-bottom:12px}
+.steps div{flex:1;text-align:center;font-size:12px;font-weight:700;padding:8px 4px;border-radius:8px;background:#eef0f5;color:var(--mute)}
+.steps div.on{background:var(--pink);color:#fff}.steps div.done{background:#dff3e8;color:var(--ok)}
+.line{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.mini{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}.mini svg{width:32px;height:32px}
+.line .t{flex:1;font-size:13px;color:var(--mute)}.line .t b{display:block;font-size:14px;color:var(--ink)}
+.qty{display:flex;align-items:center;gap:6px;font-weight:700}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:800}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+select,input{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:14.5px;background:#fff;font-family:inherit}
+.sum{margin-top:12px;font-size:14px}.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .tot{font-weight:800;font-size:17px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.btn{width:100%;margin-top:12px;background:var(--pink);color:#fff;border:0;border-radius:11px;padding:13px;font-weight:800;font-size:15px}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:#1fa855}
+.btn:disabled{opacity:.45}
+.pay{display:flex;flex-direction:column;gap:8px}.pay label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:11px;margin:0;font-weight:600}
+.pay label small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.pay input{width:auto}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+.okbox{text-align:center;padding:6px 0}.okbox .big{font-size:42px}.okbox h2{margin:4px 0}
+.receipt{background:var(--bg);border-radius:10px;padding:10px;font-size:13px;text-align:left;margin-top:10px;line-height:1.5}
+.timeline{list-style:none;margin:8px 0}.timeline li{position:relative;padding:0 0 16px 26px;font-size:13.5px}
+.timeline li:before{content:"";position:absolute;left:5px;top:3px;width:12px;height:12px;border-radius:50%;background:#d0d5dd}
+.timeline li:after{content:"";position:absolute;left:10px;top:17px;width:2px;bottom:0;background:#e4e7ec}.timeline li:last-child:after{display:none}
+.timeline li.done:before{background:var(--ok)}.timeline li.cur:before{background:var(--pink);box-shadow:0 0 0 4px var(--pink-soft)}
+.timeline small{display:block;color:var(--mute)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi small{color:var(--mute);font-size:12px;font-weight:600}.kpi b{display:block;font-size:21px}
+.kpi.alert{border-color:#f5c27a;background:#fff8ec}
+.kpi em{font-style:normal;font-size:11.5px;color:var(--ok);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:6px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10.5px;color:var(--mute);gap:4px}
+.bars i{display:block;width:100%;background:linear-gradient(#ff4f93,#e0216b);border-radius:6px 6px 2px 2px}
+.bars span.v{color:var(--ink);font-weight:700;font-size:10px}
+.toplist div{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--mute);font-weight:700;padding:7px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef0f5}
+.pill.over{background:#fff1d6;color:var(--warn)}.pill.low{background:#fde2e1;color:var(--bad)}.pill.ok{background:#dff3e8;color:var(--ok)}.pill.pk{background:var(--pink-soft);color:#9b1450}
+.sm{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 7px;font-weight:700;font-size:11.5px;margin:1px}
+.sm.pk{border-color:var(--pink);color:var(--pink)}
+.alertbar{background:#fff8ec;border:1px solid #f5c27a;color:#7a3e05;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.order{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;font-size:13px}
+.order .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.order select{width:auto;padding:5px 8px;font-size:12.5px}
+.login{max-width:360px;margin:30px auto;text-align:center}
+.pin{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.pin input{width:52px;height:56px;text-align:center;font-size:22px;font-weight:800}
+.hide{display:none!important}
+.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:9px 14px;border-radius:10px;font-weight:700;font-size:13px;z-index:9;transition:opacity .3s;white-space:nowrap}
+@media(min-width:820px){.kpis{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(4,1fr)}.hero{padding:22px 26px}.hero h1{font-size:26px}.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.detail .bigimg{height:380px}.fab{left:auto;right:24px;width:320px}}
+</style>
 </head>
 <body>
-
-<header>
-  <div class="nav-container">
-    <div class="brand">Nicky <span>Outlet</span> Online <span class="badge-usa">🇺🇸 Importado EE. UU.</span></div>
-    <div class="role-tabs">
-      <button class="tab-btn active" onclick="switchRole('clienta', this)">🛍️ Tienda Clienta (<span id="cart-count">0</span>)</button>
-      <button class="tab-btn" onclick="switchRole('duena', this)">📦 Panel Dueña (Inventario)</button>
-    </div>
+<header><div class="top">
+  <div class="logo" onclick="go('tienda')">Nicky <span>Outlet</span> Online<small>🇺🇸 Importado EE. UU. · Coquimbo</small></div>
+  <div class="nav">
+    <button class="cartbtn" id="nCart" onclick="openCart()">🛍️<b id="cartN">0</b></button>
+    <button id="nTienda" class="on" onclick="go('tienda')">Tienda</button>
+    <button id="nPanel" onclick="go('panel')">Dueña</button>
   </div>
-</header>
+</div></header>
 
 <main>
-  <!-- ==================== VISTA CLIENTA (ÉPICA 2) ==================== -->
-  <section id="view-clienta" class="view active">
-    <div class="trust-bar">
-      <span>✅ <strong>100% Original EE. UU.</strong> con etiqueta de fábrica</span>
-      <span>🔄 <strong>Garantía de cambio</strong> hasta 10 días con boleta</span>
-      <span>📍 Retiro gratis en puesto (Coquimbo) o envío regional</span>
+<!-- TIENDA -->
+<section id="vTienda">
+  <div class="hero"><h1>Moda original de EE. UU., ahora a un clic</h1><p>Stock real, envío claro a tu comuna y compra en 3 pasos sin registrarte.</p></div>
+  <div class="seals"><div>✅ 100% original EE. UU.</div><div>🔄 Cambio hasta 10 días</div><div>📍 Retiro gratis en puesto</div><div>🚚 Envío Región de Coquimbo</div></div>
+  <div class="row"><input class="search" id="q" placeholder="Buscar: carteras, jeans, Nike…" oninput="renderCat()">
+  <select class="sort" id="sort" onchange="renderCat()"><option value="rel">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select></div>
+  <div class="chips" id="cats"></div>
+  <div class="sizes" id="sizes"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- DETALLE -->
+<section id="vDetalle" class="hide detail"></section>
+
+<!-- CHECKOUT -->
+<section id="vCheckout" class="hide">
+  <div class="steps"><div id="s1">1 · Carrito y envío</div><div id="s2">2 · Tus datos</div><div id="s3">3 · Pago</div></div>
+  <div id="c1" class="panel">
+    <h2>🛒 Tu carrito</h2>
+    <div id="lines"></div>
+    <label>Comuna de entrega</label>
+    <select id="comuna" onchange="renderCart()"></select>
+    <div class="sum" id="sum"></div>
+    <button class="btn" id="toDatos" onclick="step(2)">Continuar a tus datos →</button>
+    <button class="btn sec" onclick="go('tienda')">Seguir comprando</button>
+  </div>
+  <div id="c2" class="panel hide">
+    <h2>📋 Tus datos</h2>
+    <p class="note" style="margin-top:-4px">Sin crear cuenta. Solo lo necesario para tu pedido.</p>
+    <label>Nombre y apellido</label><input id="fNombre">
+    <label>WhatsApp</label><input id="fFono" placeholder="+56 9">
+    <label>Correo para el comprobante</label><input id="fMail" type="email">
+    <label id="lDir">Dirección</label><input id="fDir">
+    <button class="btn" onclick="if(validar())step(3)">Continuar al pago →</button>
+    <button class="btn sec" onclick="step(1)">← Volver</button>
+  </div>
+  <div id="c3" class="panel hide">
+    <h2>💳 Pago seguro</h2>
+    <div class="pay">
+      <label><input type="radio" name="pm" value="Webpay" checked><span>Webpay<small>Débito, crédito o prepago</small></span></label>
+      <label><input type="radio" name="pm" value="Mercado Pago"><span>Mercado Pago<small>Saldo o tarjetas guardadas</small></span></label>
+      <label><input type="radio" name="pm" value="Transferencia"><span>Transferencia bancaria<small>Confirmación manual en 24 h</small></span></label>
     </div>
+    <div class="sum" id="sum3"></div>
+    <button class="btn" onclick="pagar()">Pagar ahora</button>
+    <p class="note">🔒 Ambiente de pruebas: las transacciones se simulan hasta activar la cuenta comercial de la tienda.</p>
+  </div>
+  <div id="c4" class="panel hide"></div>
+</section>
 
-    <!-- Filtros (HU11 y HU13) -->
-    <div class="filters">
-      <button class="filter-btn active" onclick="filterCatalog('Todos', this)">Todos</button>
-      <button class="filter-btn" onclick="filterCatalog('Ropa', this)">Ropa</button>
-      <button class="filter-btn" onclick="filterCatalog('Carteras', this)">Carteras</button>
-      <button class="filter-btn" onclick="filterCatalog('Accesorios', this)">Accesorios</button>
-      <button class="filter-btn outlet-btn" onclick="filterCatalog('Outlet', this)">🔥 Sección Outlet</button>
+<!-- PANEL DUEÑA -->
+<section id="vPanel" class="hide">
+  <div id="login" class="login panel">
+    <div style="font-size:38px">🔐</div><h2>Panel de la dueña</h2>
+    <p class="note">Ingresa tu PIN de 4 dígitos</p>
+    <div class="pin"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
+    <button class="btn" onclick="entrar()">Entrar</button>
+    <p class="note">PIN de demostración: 2026</p>
+  </div>
+  <div id="admin" class="hide">
+    <div class="tabs"><button data-t="resumen" class="on">📊 Resumen</button><button data-t="inventario">📦 Inventario</button><button data-t="pedidos">🧾 Pedidos</button><button data-t="nuevo">➕ Producto</button></div>
+    <div id="tResumen"></div>
+    <div id="tInventario" class="hide">
+      <div class="alertbar" id="alertbar"></div>
+      <div class="panel">
+        <h2>📦 Inventario por SKU</h2>
+        <input class="search" id="qi" placeholder="Buscar SKU o producto…" oninput="renderInv()" style="margin-bottom:8px">
+        <div class="chips" id="locs"></div>
+        <table><thead><tr><th>SKU / producto</th><th>Ubic.</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="inv"></tbody></table>
+      </div>
     </div>
+    <div id="tPedidos" class="hide"><div class="panel"><h2>🧾 Pedidos online</h2><div id="orders"></div></div></div>
+    <div id="tNuevo" class="hide"><div class="panel">
+      <h2>➕ Registrar producto</h2>
+      <label>Nombre</label><input id="nNombre" placeholder="Ej: Polerón Champion">
+      <label>Marca</label><input id="nMarca" placeholder="Ej: Champion">
+      <label>Categoría</label><select id="nCat"><option>Ropa</option><option>Carteras</option><option>Calzado</option><option>Accesorios</option></select>
+      <label>Precio ($)</label><input id="nPrecio" type="number" placeholder="19990">
+      <label>Tallas (separadas por coma)</label><input id="nTallas" placeholder="S, M, L">
+      <label>Stock inicial</label><input id="nStock" type="number" placeholder="5">
+      <label>Ubicación</label><select id="nLoc"><option>Bodega</option><option>Puesto</option></select>
+      <button class="btn" onclick="nuevo()">Guardar y publicar</button>
+    </div></div>
+  </div>
+</section>
+</main>
 
-    <!-- Catálogo con stock real (HU7 y HU8) -->
-    <div id="catalog-grid" class="grid"></div>
+<div class="fab" id="fab" onclick="openCart()"><span id="fabL">🛍️ Ver carrito (0)</span><span id="fabR">$0</span></div>
 
-    <!-- Checkout en 3 pasos sin registro (HU9, HU10, HU12, HU15) -->
-    <div class="checkout-box" id="checkout-section">
-      <h3>🛒 Tu Carrito & Compra Rápida (Sin registro · &lt; 3 min)</h3>
-      <div class="steps-indicator steps-top-gap">
-        <span class="step-pill active" id="pill-1">Paso 1: Carrito y Envío</span>
-        <span class="step-pill" id="pill-2">Paso 2: Tus Datos</span>
-        <span class="step-pill" id="pill-3">Paso 3: Pago Simulado</span>
-      </div>
+<script>
+// ---------- ilustraciones de producto ----------
+const SH={
+ tote:c=>`<path d="M14 30h52l-5 40H19z" fill="${c}"/><path d="M28 30v-6a12 12 0 0124 0v6" fill="none" stroke="${c}" stroke-width="4"/><rect x="36" y="44" width="8" height="5" rx="1.5" fill="#fff" opacity=".7"/>`,
+ wallet:c=>`<rect x="12" y="24" width="56" height="34" rx="6" fill="${c}"/><path d="M12 34h56" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><rect x="50" y="38" width="18" height="10" rx="3" fill="#fff" opacity=".6"/>`,
+ tee:c=>`<path d="M28 14l-16 9 6 13 6-3v34h32V33l6 3 6-13-16-9c-2 5-6 8-12 8s-10-3-12-8z" fill="${c}"/>`,
+ hoodie:c=>`<path d="M27 16l-15 10 5 30 7-2v14h32V54l7 2 5-30-15-10c-2 6-7 10-13 10s-11-4-13-10z" fill="${c}"/><path d="M30 16c2 8 6 12 10 12s8-4 10-12" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.5"/><rect x="31" y="46" width="18" height="8" rx="3" fill="#fff" opacity=".25"/>`,
+ jeans:c=>`<path d="M24 10h32l4 60H44l-4-36-4 36H20z" fill="${c}"/><path d="M24 18h32" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>`,
+ dress:c=>`<path d="M32 10h16l-2 12 14 48H20l14-48z" fill="${c}"/><path d="M30 28h20" stroke="#fff" stroke-opacity=".45" stroke-width="2.5"/>`,
+ shoe:c=>`<path d="M8 52V34l14 3 9 9 22 3c8 1 13 5 13 10v3H8z" fill="${c}"/><path d="M8 62h58" stroke="#fff" stroke-width="3"/><path d="M26 42l6-4M31 46l6-4" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>`,
+ watch:c=>`<rect x="30" y="8" width="20" height="64" rx="6" fill="${c}" opacity=".55"/><circle cx="40" cy="40" r="17" fill="${c}"/><circle cx="40" cy="40" r="12" fill="#fff" opacity=".85"/><path d="M40 33v8l5 3" stroke="${c}" stroke-width="2.5" fill="none"/>`,
+ glasses:c=>`<circle cx="25" cy="44" r="12" fill="${c}"/><circle cx="55" cy="44" r="12" fill="${c}"/><path d="M37 42c2-3 4-3 6 0M13 40L8 30M67 40l5-10" stroke="${c}" stroke-width="3" fill="none"/>`,
+ cap:c=>`<path d="M14 48c0-16 12-26 26-26s26 10 26 26z" fill="${c}"/><path d="M40 48h32c0 5-6 7-14 7H40z" fill="${c}" opacity=".7"/><circle cx="40" cy="22" r="3" fill="${c}"/>`
+};
+const art=(x,s=80)=>`<svg viewBox="0 0 80 80" width="${s}" height="${s}">${SH[x.f](x.col)}</svg>`;
+const BG={Ropa:'#fde8f0',Carteras:'#efe7ff',Accesorios:'#e6f4ff',Calzado:'#e8f7ee'};
+const RATES=[['Retiro en puesto (Coquimbo)',0],['Coquimbo urbano',2500],['La Serena',3000],['Ovalle / resto de la región',4500]];
+const SEED=[
+ {sku:'CAR-MK-014',n:'Cartera tote Jet Set',b:'Michael Kors',c:'Carteras',f:'tote',col:'#8b5a3c',p:89990,o:69990,s:3,l:'Puesto',t:['Única'],d:'Cartera tipo tote de cuero saffiano con cierre superior y bolsillo interior. Ideal para el día a día.'},
+ {sku:'ROP-LV-031',n:'Jeans 501 Original',b:"Levi's",c:'Ropa',f:'jeans',col:'#3b5ba5',p:34990,s:7,l:'Bodega',t:['S','M','L'],d:'El clásico corte recto de Levi\'s, 100 % algodón. Talla americana: revisa la guía de tallas.',nw:1},
+ {sku:'ROP-TH-008',n:'Polera logo bordado',b:'Tommy Hilfiger',c:'Ropa',f:'tee',col:'#1f3a6e',p:19990,s:16,l:'Bodega',t:['S','M','L','XL'],d:'Polera de algodón con logo bordado en el pecho.'},
+ {sku:'CAL-NK-022',n:'Zapatillas Court Vision',b:'Nike',c:'Calzado',f:'shoe',col:'#475569',p:59990,s:4,l:'Puesto',t:['37','38','39'],d:'Zapatillas urbanas de cuero sintético con suela de goma.',nw:1},
+ {sku:'ACC-FS-005',n:'Reloj Jacqueline',b:'Fossil',c:'Accesorios',f:'watch',col:'#c08a5b',p:64990,s:2,l:'Puesto',t:['Única'],d:'Reloj análogo con correa de cuero y caja de acero de 36 mm.'},
+ {sku:'CAR-CO-019',n:'Billetera de cuero',b:'Coach',c:'Carteras',f:'wallet',col:'#7a2e3b',p:44990,s:14,l:'Bodega',t:['Única'],d:'Billetera larga de cuero con 12 ranuras para tarjetas.'},
+ {sku:'ROP-CK-027',n:'Polerón con capucha',b:'Calvin Klein',c:'Ropa',f:'hoodie',col:'#2d2d2d',p:39990,s:5,l:'Bodega',t:['M','L'],d:'Polerón de felpa con capucha y bolsillo canguro.'},
+ {sku:'ACC-RB-011',n:'Lentes de sol Aviator',b:'Ray-Ban',c:'Accesorios',f:'glasses',col:'#3a3a3a',p:79990,s:1,l:'Puesto',t:['Única'],d:'Lentes con protección UV400 y estuche original.'},
+ {sku:'ROP-GP-040',n:'Vestido midi lino',b:'Gap',c:'Ropa',f:'dress',col:'#d98fa6',p:29990,o:17990,s:13,l:'Bodega',t:['S','M'],d:'Vestido midi de lino, fresco y liviano para el verano.'},
+ {sku:'CAL-VN-003',n:'Zapatillas Old Skool',b:'Vans',c:'Calzado',f:'shoe',col:'#1d1d1d',p:49990,s:0,l:'Bodega',t:['38','40'],d:'Las clásicas Old Skool de lona y gamuza.'},
+ {sku:'ACC-NE-016',n:'Jockey 9Forty',b:'New Era',c:'Accesorios',f:'cap',col:'#b91c1c',p:24990,o:16990,s:9,l:'Puesto',t:['Única'],d:'Jockey ajustable de algodón con visera curva.'},
+ {sku:'ROP-AE-052',n:'Polera básica pack x2',b:'American Eagle',c:'Ropa',f:'tee',col:'#6b8f71',p:22990,s:6,l:'Bodega',t:['S','M','L'],d:'Pack de dos poleras básicas de algodón suave.',nw:1}
+];
+const ORD=[
+ {id:'NO-1035',cli:'Camila T.',com:'La Serena',tot:72980,pm:'Webpay',e:'Entregado',items:'1 × Cartera tote Jet Set',dia:0},
+ {id:'NO-1036',cli:'Fernanda R.',com:'Coquimbo urbano',tot:37490,pm:'Mercado Pago',e:'Entregado',items:'1 × Jeans 501 Original',dia:1},
+ {id:'NO-1037',cli:'Daniela M.',com:'Retiro en puesto',tot:59990,pm:'Webpay',e:'Entregado',items:'1 × Zapatillas Court Vision',dia:2},
+ {id:'NO-1038',cli:'Javiera P.',com:'Ovalle / resto',tot:47480,pm:'Transferencia',e:'Despachado',items:'1 × Billetera de cuero',dia:3},
+ {id:'NO-1039',cli:'Catalina S.',com:'La Serena',tot:42980,pm:'Webpay',e:'Preparando',items:'1 × Polerón con capucha',dia:4},
+ {id:'NO-1040',cli:'Antonia V.',com:'Coquimbo urbano',tot:22480,pm:'Mercado Pago',e:'Pagado',items:'1 × Polera logo bordado',dia:5}
+];
+let st={inv:SEED,cart:[],cat:'Todos',size:null,loc:'Todas',orders:ORD,auth:false};
+try{const s=JSON.parse(localStorage.getItem('nicky_v4'));if(s&&s.inv)st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem('nicky_v4',JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const clp=n=>'$'+Math.round(n).toLocaleString('es-CL');
+const price=x=>x.o||x.p;
+const find=sku=>st.inv.find(x=>x.sku==sku);
+const inCart=sku=>st.cart.filter(c=>c.sku==sku).reduce((a,c)=>a+c.q,0);
+const ESTADOS=['Pagado','Preparando','Despachado','Entregado'];
 
-      <!-- Paso 1 -->
-      <div id="step-1">
-        <div id="cart-items-list">
-          <p class="muted-text">Tu carrito está vacío. Agrega productos desde el catálogo.</p>
-        </div>
-        <div class="form-group top-gap">
-          <label for="shipping-comuna">Selecciona tu comuna (HU12 - Cálculo de envío):</label>
-          <select id="shipping-comuna" onchange="renderCart()">
-            <option value="0">Retiro en puesto local (Coquimbo) — $0</option>
-            <option value="2500">Coquimbo Urbano — $2.500</option>
-            <option value="3000">La Serena — $3.000</option>
-            <option value="4500">Ovalle / Resto Región — $4.500</option>
-          </select>
-        </div>
-        <p class="total-amount">Total a pagar: $<span id="cart-total">0</span></p>
-        <button class="btn" id="btn-to-step2" onclick="goStep(2)" disabled>Continuar a Datos de Entrega →</button>
-      </div>
+function go(v){['Tienda','Detalle','Checkout','Panel'].forEach(k=>$('v'+k).classList.toggle('hide',k.toLowerCase()!==v));
+ $('nTienda').classList.toggle('on',v=='tienda'||v=='detalle');$('nPanel').classList.toggle('on',v=='panel');
+ $('fab').classList.toggle('hide',v!=='tienda');
+ if(v=='tienda')renderCat();if(v=='panel')renderPanel();badge();window.scrollTo(0,0)}
+function badge(){const n=st.cart.reduce((a,c)=>a+c.q,0);$('cartN').textContent=n;$('fabL').textContent=`🛍️ Ver carrito (${n})`;$('fabR').textContent=clp(sub())}
 
-      <!-- Paso 2 -->
-      <div id="step-2" class="hidden">
-        <div class="form-group">
-          <label for="cust-name">Nombre completo</label>
-          <input type="text" id="cust-name" placeholder="Ej: Valentina Rojas" />
-        </div>
-        <div class="form-group">
-          <label for="cust-phone">WhatsApp / Teléfono (para envío de comprobante)</label>
-          <input type="tel" id="cust-phone" placeholder="Ej: +56 9 8765 4321" />
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-outline" onclick="goStep(1)">← Volver</button>
-          <button class="btn" onclick="goStep(3)">Ir al Pago →</button>
-        </div>
-      </div>
+function renderCat(){
+ const cats=['Todos','Ropa','Carteras','Calzado','Accesorios','🔥 Outlet','✨ Nuevo'];
+ $('cats').innerHTML=cats.map(c=>`<span class="chip ${st.cat==c?'on':''}" onclick="st.cat='${c}';renderCat()">${c}</span>`).join('');
+ $('sizes').innerHTML='Talla: '+['S','M','L','XL'].map(s=>`<span class="chip ${st.size==s?'on':''}" onclick="st.size=st.size=='${s}'?null:'${s}';renderCat()">${s}</span>`).join('');
+ const q=$('q').value.toLowerCase();
+ let list=st.inv.filter(x=>(st.cat=='Todos'||(st.cat=='🔥 Outlet'?x.o:st.cat=='✨ Nuevo'?x.nw:x.c==st.cat))&&(!st.size||x.t.includes(st.size))&&(!q||(x.n+x.b+x.c).toLowerCase().includes(q)));
+ const so=$('sort').value;if(so=='asc')list.sort((a,b)=>price(a)-price(b));if(so=='desc')list.sort((a,b)=>price(b)-price(a));
+ $('count').textContent=`${list.length} productos`;
+ $('grid').innerHTML=list.map(x=>{const left=x.s-inCart(x.sku);
+  return `<div class="card"><div class="img" style="background:${BG[x.c]}" onclick="detalle('${x.sku}')">${x.o?'<span class="tag">OUTLET</span>':x.nw?'<span class="tag new">NUEVO</span>':''}${art(x)}</div><div class="b"><div class="brand">${x.b}</div><div class="name" onclick="detalle('${x.sku}')">${x.n}</div>
+  <div class="price">${clp(price(x))}${x.o?`<s>${clp(x.p)}</s>`:''}</div>
+  <div class="stock ${x.s==0?'out':x.s<=3?'low':''}">${x.s==0?'Agotado':x.s<=3?'¡Quedan '+x.s+'!':'Disponible'}</div>
+  ${x.s==0?`<button class="add ghost" onclick="avisame('${x.sku}')">Avísame</button>`:`<button class="add" ${left<=0?'disabled':''} onclick="${x.t.length>1?`detalle('${x.sku}')`:`add('${x.sku}','${x.t[0]}')`}">${x.t.length>1?'Elegir talla':'Agregar'}</button>`}</div></div>`}).join('')||'<p>No hay productos con ese filtro.</p>';
+ badge()}
 
-      <!-- Paso 3 -->
-      <div id="step-3" class="hidden">
-        <p class="payment-info">Pasarela segura en <strong>modo de prueba (MVP)</strong> — Webpay / Mercado Pago:</p>
-        <div class="form-group">
-          <select id="payment-method">
-            <option>Tarjeta de Débito / Crédito (Webpay Simulado)</option>
-            <option>Mercado Pago (Simulado)</option>
-          </select>
-        </div>
-        <div class="btn-row">
-          <button class="btn
+let selSize=null;
+function detalle(sku){const x=find(sku);selSize=x.t.length==1?x.t[0]:null;go('detalle');
+ $('vDetalle').innerHTML=`<button class="back" onclick="go('tienda')">← Volver al catálogo</button><div class="dgrid">
+ <div class="bigimg" style="background:${BG[x.c]}">${x.o?'<span class="tag">OUTLET</span>':''}${art(x,150)}</div>
+ <div><div class="brand">${x.b} · SKU ${x.sku}</div><h2 style="margin:4px 0">${x.n}</h2>
+ <div class="price">${clp(price(x))}${x.o?`<s>${clp(x.p)}</s> <span class="pill pk">-${Math.round((1-x.o/x.p)*100)}%</span>`:''}</div>
+ <p class="desc">${x.d}</p>
+ <label>Talla</label><div class="szs">${x.t.map(t=>`<button class="sz ${selSize==t?'on':''}" ${x.s==0?'disabled':''} onclick="selSize='${t}';document.querySelectorAll('.sz').forEach(b=>b.classList.toggle('on',b.textContent=='${t}'))">${t}</button>`).join('')}</div>
+ <div class="stock ${x.s==0?'out':x.s<=3?'low':''}" style="margin-top:6px">${x.s==0?'Agotado':`${x.s} unidades disponibles · ${x.l=='Puesto'?'listo para retiro hoy':'despacho en 24–48 h'}`}</div>
+ <div class="info"><div>✅ Original con etiqueta de fábrica EE. UU.</div><div>🔄 Cambio de talla hasta 10 días con boleta</div><div>🚚 Envío desde $2.500 o retiro gratis en el puesto</div></div>
+ ${x.s?`<button class="btn" onclick="if(!selSize){toast('Elige una talla','#b45309');return}add('${x.sku}',selSize)">Agregar al carrito</button>`:`<button class="btn" onclick="avisame('${x.sku}')">Avísame cuando vuelva</button>`}
+ <button class="btn wa" onclick="toast('Abriendo WhatsApp de la tienda…')">💬 Consultar por WhatsApp</button></div></div>`}
+
+function add(sku,t){const x=find(sku);if(inCart(sku)>=x.s){toast('No hay más stock disponible','#b42318');return}
+ const it=st.cart.find(c=>c.sku==sku&&c.t==t);it?it.q++:st.cart.push({sku,t,q:1});save();badge();if(!$('vTienda').classList.contains('hide'))renderCat();toast('Agregado al carrito')}
+function avisame(){toast('Te avisaremos por WhatsApp 🔔')}
+function sub(){return st.cart.reduce((a,c)=>a+price(find(c.sku))*c.q,0)}
+function ship(){return RATES[+$('comuna').value||0][1]}
+function openCart(){go('checkout');step(1)}
+function step(n){if(n==2&&!st.cart.length)return;
+ [1,2,3,4].forEach(i=>$('c'+i).classList.toggle('hide',i!==n));
+ [1,2,3].forEach(i=>$('s'+i).className=n==4||i<n?'done':i==n?'on':'');
+ $('lDir').textContent=+$('comuna').value===0?'Dirección (no necesaria: retiro en puesto)':'Dirección de despacho';
+ renderCart();window.scrollTo(0,0)}
+function qty(i,d){const c=st.cart[i],x=find(c.sku);if(d>0&&inCart(c.sku)>=x.s){toast('Stock máximo alcanzado','#b42318');return}c.q+=d;if(c.q<=0)st.cart.splice(i,1);save();renderCart();badge()}
+function renderCart(){
+ if(!$('comuna').options.length)$('comuna').innerHTML=RATES.map((r,i)=>`<option value="${i}">${r[0]} — ${r[1]?clp(r[1]):'Gratis'}</option>`).join('');
+ $('lines').innerHTML=st.cart.length?st.cart.map((c,i)=>{const x=find(c.sku);return `<div class="line"><div class="mini" style="background:${BG[x.c]}">${art(x,32)}</div><div class="t"><b>${x.n}</b>${x.b} · Talla ${c.t} · ${clp(price(x))}</div><div class="qty"><button onclick="qty(${i},-1)">−</button>${c.q}<button onclick="qty(${i},1)">+</button></div></div>`}).join(''):'<p class="note">Tu carrito está vacío.</p>';
+ const s=sub(),sh=ship(),h=`<div><span>Subtotal</span><span>${clp(s)}</span></div><div><span>Envío</span><span>${sh?clp(sh):'Gratis'}</span></div><div class="tot"><span>Total</span><span>${clp(s+sh)}</span></div>`;
+ $('sum').innerHTML=h;$('sum3').innerHTML=h;$('toDatos').disabled=!st.cart.length}
+function validar(){const ok=$('fNombre').value.trim()&&$('fFono').value.trim().length>=8&&/\S+@\S+\.\S+/.test($('fMail').value)&&(+$('comuna').value===0||$('fDir').value.trim());if(!ok)toast('Completa tus datos','#b45309');return ok}
+function pagar(){
+ const pm=document.querySelector('input[name=pm]:checked').value,tot=sub()+ship(),id='NO-'+(1035+st.orders.length);
+ const items=st.cart.map(c=>{const x=find(c.sku);x.s-=c.q;return `${c.q} × ${x.n} (talla ${c.t})`});
+ const com=RATES[+$('comuna').value][0];
+ st.orders.push({id,cli:$('fNombre').value.split(' ')[0]+' '+($('fNombre').value.split(' ')[1]||'')[0]+'.',com,tot,pm,e:'Pagado',items:items.join(', '),dia:6});st.cart=[];save();
+ $('c4').innerHTML=`<div class="okbox"><div class="big">✅</div><h2>¡Compra confirmada!</h2><p>Pedido <b>${id}</b> · ${pm}</p></div>
+ <div class="receipt">${items.join('<br>')}<br>Entrega: ${com}<br><b>Total pagado: ${clp(tot)}</b></div>
+ <h3 style="margin-top:14px">Seguimiento del pedido</h3>
+ <ul class="timeline"><li class="cur">Pago recibido<small>Hoy · comprobante enviado por correo y WhatsApp</small></li><li>Preparando tu pedido<small>La tienda revisa y empaca tus productos</small></li><li>${com.startsWith('Retiro')?'Listo para retiro en el puesto':'Despachado a tu comuna'}<small>Te avisaremos por WhatsApp</small></li><li>Entregado</li></ul>
+ <button class="btn sec" onclick="go('tienda')">Volver a la tienda</button>`;
+ step(4);badge()}
+
+// ---------- PANEL ----------
+function entrar(){const pin=[...document.querySelectorAll('.pin input')].map(i=>i.value).join('');if(pin=='2026'){st.auth=true;save();renderPanel()}else toast('PIN incorrecto','#b42318')}
+document.querySelectorAll('.pin input').forEach((inp,i,a)=>inp.addEventListener('input',()=>{if(inp.value&&a[i+1])a[i+1].focus()}));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+let curTab='resumen';
+function tab(t){curTab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
+ ['resumen','inventario','pedidos','nuevo'].forEach(k=>$('t'+k[0].toUpperCase()+k.slice(1)).classList.toggle('hide',k!=t));renderPanel()}
+function renderPanel(){
+ $('login').classList.toggle('hide',st.auth);$('admin').classList.toggle('hide',!st.auth);if(!st.auth)return;
+ if(curTab=='resumen')renderRes();if(curTab=='inventario')renderInv();if(curTab=='pedidos')renderOrd()}
+function renderRes(){
+ const inv=st.inv,units=inv.reduce((a,x)=>a+x.s,0),over=inv.filter(x=>x.s>12&&!x.o),ventas=st.orders.reduce((a,o)=>a+o.tot,0);
+ const dias=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],vd=dias.map((_,i)=>st.orders.filter(o=>o.dia==i).reduce((a,o)=>a+o.tot,0)),mx=Math.max(...vd,1);
+ const pend=st.orders.filter(o=>o.e!='Entregado').length;
+ $('tResumen').innerHTML=`<div class="kpis"><div class="kpi"><small>Ventas online (semana)</small><b>${clp(ventas)}</b><em>${st.orders.length} pedidos</em></div>
+ <div class="kpi"><small>Pedidos por gestionar</small><b>${pend}</b></div><div class="kpi"><small>Unidades en stock</small><b>${units}</b></div>
+ <div class="kpi alert"><small>Sobrestock (&gt;12)</small><b>${over.length}</b></div></div>
+ <div class="panel"><h3>Ventas de la semana</h3><div class="bars">${vd.map((v,i)=>`<div><span class="v">${v?Math.round(v/1000)+'k':''}</span><i style="height:${Math.max(4,v/mx*85)}%"></i>${dias[i]}</div>`).join('')}</div></div>
+ <div class="panel"><h3>⚠️ Requieren atención</h3><div class="toplist">${inv.filter(x=>(x.s>12&&!x.o)||x.s<=1).map(x=>`<div><span>${x.n}</span><span class="pill ${x.s>12?'over':'low'}">${x.s>12?'Sobrestock: '+x.s:x.s==0?'Agotado':'Queda '+x.s}</span></div>`).join('')}</div>
+ <button class="btn sec" onclick="tab('inventario')">Ir al inventario →</button></div>`}
+function renderInv(){
+ const over=st.inv.filter(x=>x.s>12&&!x.o);
+ $('alertbar').innerHTML=over.length?`⚠️ <b>${over.length} producto(s) con sobrestock:</b> ${over.map(x=>x.n).join(', ')}. Usa «Outlet» para liquidarlos con 30 % de descuento.`:'✔️ Sin productos con sobrestock pendientes.';
+ $('locs').innerHTML=['Todas','Bodega','Puesto'].map(l=>`<span class="chip ${st.loc==l?'on':''}" onclick="st.loc='${l}';renderInv()">${l}</span>`).join('');
+ const q=$('qi').value.toLowerCase();
+ $('inv').innerHTML=st.inv.filter(x=>(st.loc=='Todas'||x.l==st.loc)&&(!q||(x.sku+x.n).toLowerCase().includes(q))).map(x=>`<tr><td><b>${x.sku}</b><br>${x.n}${x.o?' <span class="pill pk">Outlet</span>':''}</td><td>${x.l}</td>
+ <td><span class="pill ${x.s>12?'over':x.s<=1?'low':'ok'}">${x.s}</span></td><td><button class="sm" onclick="mov('${x.sku}',-1)">−1 venta</button><button class="sm" onclick="mov('${x.sku}',1)">+1</button>${x.s>12&&!x.o?`<button class="sm pk" onclick="outlet('${x.sku}')">Outlet</button>`:''}</td></tr>`).join('')}
+function mov(sku,d){const x=find(sku);x.s=Math.max(0,x.s+d);save();renderInv();toast(d<0?'Venta en puesto descontada':'Reposición registrada')}
+function outlet(sku){const x=find(sku);x.o=Math.round(x.p*0.7/10)*10;save();renderInv();toast('Publicado en la sección Outlet')}
+function renderOrd(){
+ $('orders').innerHTML=st.orders.slice().reverse().map(o=>`<div class="order"><div class="h"><b>${o.id} · ${o.cli}</b><select onchange="estado('${o.id}',this.value)">${ESTADOS.map(e=>`<option ${o.e==e?'selected':''}>${e}</option>`).join('')}</select></div>
+ <div>${o.items}</div><div style="color:var(--mute)">${o.com} · ${o.pm} · <b style="color:var(--ink)">${clp(o.tot)}</b></div>
+ <button class="sm" style="margin-top:6px" onclick="toast('Mensaje de seguimiento enviado por WhatsApp')">💬 Avisar a la clienta</button></div>`).join('')}
+function estado(id,e){st.orders.find(o=>o.id==id).e=e;save();toast('Estado actualizado: '+e)}
+function nuevo(){const n=$('nNombre').value.trim();if(!n){toast('Ingresa el nombre','#b45309');return}const c=$('nCat').value;
+ const f={Ropa:'tee',Carteras:'tote',Calzado:'shoe',Accesorios:'cap'}[c];
+ st.inv.unshift({sku:c.slice(0,3).toUpperCase()+'-NEW-'+String(st.inv.length+1).padStart(3,'0'),n,b:$('nMarca').value||'Nicky Outlet',c,f,col:'#e0216b',p:+$('nPrecio').value||9990,s:+$('nStock').value||1,l:$('nLoc').value,t:($('nTallas').value||'Única').split(',').map(s=>s.trim()),d:'Producto nuevo publicado desde el panel.',nw:1});
+ save();['nNombre','nMarca','nPrecio','nStock','nTallas'].forEach(i=>$(i).value='');toast('Producto publicado en la tienda');tab('inventario')}
+function toast(m,col){const t=document.createElement('div');t.className='toast';t.textContent=m;if(col)t.style.background=col;document.body.appendChild(t);setTimeout(()=>{t.style.opacity=0;setTimeout(()=>t.remove(),300)},1300)}
+go('tienda');
+</script>
+</body>
+</html>
